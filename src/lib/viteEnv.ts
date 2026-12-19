@@ -55,3 +55,11 @@ export const ABYSS_CLIENT_ID: string =
  */
 export const ABYSS_BASE_URL: string =
   (import.meta.env.VITE_ABYSS_BASE_URL as string | undefined) || "";
+
+/**
+ * Deployment base path without trailing slash ("" when hosted at "/",
+ * or e.g. "/cormoran" when built with VITE_BASE=/cormoran/).
+ */
+const rawBaseUrl = (import.meta.env.BASE_URL as string | undefined) || "/";
+export const APP_BASE_PATH: string =
+  rawBaseUrl === "/" ? "" : rawBaseUrl.replace(/\/+$/, "");

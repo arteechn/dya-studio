@@ -18,6 +18,7 @@ import DyaDashImg4 from "../assets/dya-dash/dya-dash4.jpeg";
 const DyaDashImages = [DyaDashImg, DyaDashImg2, DyaDashImg3, DyaDashImg4];
 
 import DYA2Img from "../assets/dya2/dya2.jpeg";
+import { withBasePath } from "../hooks/useUrlTab";
 import { useLanguage } from "../hooks/useLanguage";
 import DYA2Img2 from "../assets/dya2/dya2-2.jpeg";
 import {
@@ -49,7 +50,7 @@ function navigateWithinApp(event: MouseEvent<HTMLAnchorElement>, path: string) {
   }
 
   event.preventDefault();
-  window.history.pushState(null, "", path);
+  window.history.pushState(null, "", withBasePath(path));
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
 
